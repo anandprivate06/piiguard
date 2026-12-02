@@ -28,6 +28,10 @@ classifiers = [
     "Typing :: Typed",
 ]
 
+[project.urls]
+Homepage = "https://github.com/anandprivate06/piiguard"
+Issues = "https://github.com/anandprivate06/piiguard/issues"
+
 [project.optional-dependencies]
 # Optional: only needed if you want to wire spaCy into the NER callback hook.
 ner = ["spacy>=3.7"]

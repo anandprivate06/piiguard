@@ -4,8 +4,7 @@
 validation, country packs (India, US, EU/UK), four replacement modes, and a
 reversible token vault so you can put the originals back into the model's answer.
 
-> Package name `piiguard` on PyPI: availability `[to verify before publishing]`.
-> Not yet published. Install from source for now.
+> Not yet published to PyPI; install from GitHub as shown below. The PyPI package name will be confirmed at the first release.
 
 ## Why
 
@@ -24,7 +23,8 @@ It is a pattern-based tool, not a guarantee. See [Limitations](#limitations).
 ## Install
 
 ```bash
-# from a checkout
+pip install "git+https://github.com/anandprivate06/piiguard"
+# or from a checkout
 uv pip install .            # or: pip install .
 # optional: spaCy for the NER hook (you load the model yourself)
 uv pip install ".[ner]"
