@@ -1,4 +1,4 @@
-"""Simple throughput benchmark for pii-scrub.
+"""Simple throughput benchmark for piiguard.
 
 Usage:
     uv run python benchmarks/bench.py [--size-mb 5] [--packs in,us,eu] [--mode mask]
@@ -16,7 +16,7 @@ import random
 import statistics
 import time
 
-from pii_scrub import Scrubber, __version__
+from piiguard import Scrubber, __version__
 
 PROSE = (
     "The quarterly report covers onboarding, retention and support volume across regions. "
@@ -75,7 +75,7 @@ def main() -> None:
         runs.append(time.perf_counter() - t0)
 
     best = min(runs)
-    print(f"pii-scrub {__version__} | Python {platform.python_version()} | {platform.machine()}")
+    print(f"piiguard {__version__} | Python {platform.python_version()} | {platform.machine()}")
     print(f"packs={','.join(scrubber.packs)} mode={args.mode} detectors={len(scrubber.detectors)}")
     print(f"corpus: {len(docs)} docs, {nbytes / 1e6:.2f} MB, {findings} findings per pass")
     print(f"runs (s): {', '.join(f'{r:.3f}' for r in runs)}  median={statistics.median(runs):.3f}")

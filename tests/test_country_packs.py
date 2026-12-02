@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from pii_scrub.validators import gstin_check_char, verhoeff_check_digit
+from piiguard.validators import gstin_check_char, verhoeff_check_digit
 
 from .conftest import detect, nhs_with_check, types_found
 
@@ -111,7 +111,7 @@ def test_in_mobile_negative(text: str) -> None:
 
 
 def _detectors(text: str, packs: list[str]) -> list[str]:
-    from pii_scrub import Scrubber
+    from piiguard import Scrubber
 
     return [s.detector for s in Scrubber(packs).detect(text)]
 

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from pii_scrub import validators as v
+from piiguard import validators as v
 
 
 @pytest.mark.parametrize(

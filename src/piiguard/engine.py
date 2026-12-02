@@ -19,7 +19,7 @@ from .vault import MemoryVault
 
 Mode = Literal["mask", "hash", "fake", "tokenize"]
 MODES: tuple[str, ...] = ("mask", "hash", "fake", "tokenize")
-KEY_ENV = "PII_SCRUB_KEY"
+KEY_ENV = "PIIGUARD_KEY"
 
 
 def _as_bytes(key: str | bytes) -> bytes:
@@ -54,7 +54,7 @@ class Scrubber:
             included unless ``include_core=False``.
         mode: ``mask`` | ``hash`` | ``fake`` | ``tokenize``.
         key: secret for ``hash`` (required) and ``fake`` (optional; random per
-            instance if omitted). Falls back to the ``PII_SCRUB_KEY`` env var.
+            instance if omitted). Falls back to the ``PIIGUARD_KEY`` env var.
         salt: extra salt mixed into hashes (e.g. per-tenant).
         vault: vault used by ``tokenize`` mode (default: a new MemoryVault).
         detectors: extra detector objects to run.

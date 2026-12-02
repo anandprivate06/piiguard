@@ -2,7 +2,7 @@
 
 A *pack* is a named list of detectors. Built-in packs are ``core``, ``in``,
 ``us`` and ``eu``. Third-party packages can add packs either at runtime via
-:func:`register_pack` or by exposing an entry point in the ``pii_scrub.packs``
+:func:`register_pack` or by exposing an entry point in the ``piiguard.packs``
 group that resolves to a :class:`Pack` instance (or a zero-argument callable
 returning one).
 """
@@ -48,7 +48,7 @@ def _load_entry_points() -> None:
     _ENTRY_POINTS_LOADED = True
     from importlib.metadata import entry_points
 
-    for ep in entry_points(group="pii_scrub.packs"):
+    for ep in entry_points(group="piiguard.packs"):
         obj = ep.load()
         pack = obj() if callable(obj) and not isinstance(obj, Pack) else obj
         if not isinstance(pack, Pack):

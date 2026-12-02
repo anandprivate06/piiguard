@@ -3,7 +3,7 @@ requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "pii-scrub"
+name = "piiguard"
 version = "0.1.0"
 description = "Fast, local PII redaction for text before it goes to an LLM."
 readme = "README.md"
@@ -33,7 +33,7 @@ classifiers = [
 ner = ["spacy>=3.7"]
 
 [project.scripts]
-pii-scrub = "pii_scrub.cli:main"
+piiguard = "piiguard.cli:main"
 
 [dependency-groups]
 dev = [
@@ -44,7 +44,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/pii_scrub"]
+packages = ["src/piiguard"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

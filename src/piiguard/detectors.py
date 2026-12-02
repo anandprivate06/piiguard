@@ -16,7 +16,7 @@ Validator = Callable[[str], bool]
 class Detector(Protocol):
     """Anything with a ``name``, an ``entity_type`` and a ``find(text)`` method.
 
-    ``find`` yields :class:`~pii_scrub.types.Span` objects. Detectors must be
+    ``find`` yields :class:`~piiguard.types.Span` objects. Detectors must be
     side-effect free and safe to call from multiple threads.
     """
 

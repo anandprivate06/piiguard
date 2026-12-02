@@ -181,7 +181,7 @@ def test_url_credentials_negative(text: str) -> None:
 
 
 def test_url_credentials_keeps_host() -> None:
-    from pii_scrub import scrub
+    from piiguard import scrub
 
     out = scrub("postgres://admin:s3cr3t@db.internal:5432/app", packs=[]).text
     assert out == "postgres://[URL_CREDENTIALS_1]@db.internal:5432/app"

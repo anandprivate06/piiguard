@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from pii_scrub import Scrubber
+from piiguard import Scrubber
 
 
 def detect(text: str, packs: list[str] | None = None) -> list[tuple[str, str]]:
@@ -27,4 +27,4 @@ def nhs_with_check(payload9: str) -> str | None:
 
 @pytest.fixture(autouse=True)
 def _no_key_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("PII_SCRUB_KEY", raising=False)
+    monkeypatch.delenv("PIIGUARD_KEY", raising=False)

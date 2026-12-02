@@ -1,4 +1,4 @@
-# Contributing to pii-scrub
+# Contributing to piiguard
 
 Thanks for helping. Small, focused pull requests are easiest to review.
 
@@ -23,9 +23,9 @@ uv run mypy
 
 ## Adding a detector
 
-1. Put validators (checksums) in `src/pii_scrub/validators.py` with unit tests in
+1. Put validators (checksums) in `src/piiguard/validators.py` with unit tests in
    `tests/test_validators.py`. Cite the specification in a comment.
-2. Add a `RegexDetector` to the right pack in `src/pii_scrub/packs/`. Use a named group
+2. Add a `RegexDetector` to the right pack in `src/piiguard/packs/`. Use a named group
    `value` if the reported span is smaller than the match. Prefer `context_required=True` for
    formats that collide with common numbers.
 3. Pick a `score` relative to neighbouring detectors: overlaps are resolved by score first,
@@ -36,9 +36,9 @@ uv run mypy
 
 ## Adding a country pack
 
-Create `src/pii_scrub/packs/<code>.py` exposing a `Pack`, register it in
-`src/pii_scrub/packs/__init__.py`, and add `tests/test_<code>_pack.py`. Packs can also live in a
-separate package and register through the `pii_scrub.packs` entry-point group.
+Create `src/piiguard/packs/<code>.py` exposing a `Pack`, register it in
+`src/piiguard/packs/__init__.py`, and add `tests/test_<code>_pack.py`. Packs can also live in a
+separate package and register through the `piiguard.packs` entry-point group.
 
 ## Commits and PRs
 

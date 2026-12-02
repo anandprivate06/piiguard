@@ -6,7 +6,7 @@ import time
 
 import pytest
 
-from pii_scrub import Scrubber
+from piiguard import Scrubber
 
 CASES = {
     "digits": "1 " * 50_000,

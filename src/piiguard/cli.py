@@ -1,4 +1,4 @@
-"""Command-line interface: ``pii-scrub < in.txt > out.txt``."""
+"""Command-line interface: ``piiguard < in.txt > out.txt``."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ def _csv(value: str) -> list[str]:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="pii-scrub",
+        prog="piiguard",
         description="Redact PII locally before text goes to an LLM. Reads stdin or FILE.",
     )
     p.add_argument("file", nargs="?", help="input file (default: stdin)")
@@ -123,7 +123,7 @@ def _write_report(
         }
         out.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
         return
-    out.write(f"pii-scrub report: {len(findings)} finding(s)\n")
+    out.write(f"piiguard report: {len(findings)} finding(s)\n")
     for t, n in sorted(counts.items()):
         out.write(f"  {t:<16} {n}\n")
 
@@ -140,7 +140,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.vault:
         vault = FileVault(args.vault)
     elif args.restore:
-        print("pii-scrub: --restore needs --vault", file=sys.stderr)
+        print("piiguard: --restore needs --vault", file=sys.stderr)
         return 2
 
     src: TextIO = open(args.file, encoding="utf-8") if args.file else sys.stdin  # noqa: SIM115
@@ -169,7 +169,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 allow=args.allow,
             )
         except (ValueError, KeyError, OSError) as exc:
-            print(f"pii-scrub: {exc}", file=sys.stderr)
+            print(f"piiguard: {exc}", file=sys.stderr)
             return 2
 
         all_findings: list[tuple[int | None, str | None, Finding]] = []
@@ -181,7 +181,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 try:
                     obj = json.loads(line)
                 except json.JSONDecodeError as exc:
-                    print(f"pii-scrub: line {lineno}: invalid JSON ({exc.msg})", file=sys.stderr)
+                    print(f"piiguard: line {lineno}: invalid JSON ({exc.msg})", file=sys.stderr)
                     return 2
                 if args.all_strings:
 

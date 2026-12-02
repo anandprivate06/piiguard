@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from pii_scrub.cli import main
+from piiguard.cli import main
 
 
 def run(
@@ -160,7 +160,7 @@ def test_cli_packs_and_list(
 
 def test_cli_module_entrypoint() -> None:
     proc = subprocess.run(
-        [sys.executable, "-m", "pii_scrub"],
+        [sys.executable, "-m", "piiguard"],
         input="a@example.com",
         capture_output=True,
         text=True,

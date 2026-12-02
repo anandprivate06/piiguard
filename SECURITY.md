@@ -22,5 +22,5 @@ Examples of security-relevant issues:
 
 ## Data handling
 
-pii-scrub runs locally and makes no network calls. Vault files contain original values in plain
+piiguard runs locally and makes no network calls. Vault files contain original values in plain
 text: protect and delete them like any other sensitive file.

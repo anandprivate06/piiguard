@@ -9,10 +9,10 @@ from pathlib import Path
 
 import pytest
 
-from pii_scrub import FileVault, MemoryVault, Scrubber, restore, scrub
-from pii_scrub.engine import resolve_overlaps
-from pii_scrub.types import Span
-from pii_scrub.validators import aadhaar_valid, credit_card_valid, iban_valid
+from piiguard import FileVault, MemoryVault, Scrubber, restore, scrub
+from piiguard.engine import resolve_overlaps
+from piiguard.types import Span
+from piiguard.validators import aadhaar_valid, credit_card_valid, iban_valid
 
 TEXT = (
     "Mail john@example.com and jane@example.org, then john@example.com again. "
@@ -55,7 +55,7 @@ def test_hash_mode_is_keyed_and_salted(monkeypatch: pytest.MonkeyPatch) -> None:
     assert a != d
     assert re.search(r"\[EMAIL:[0-9a-f]{12}\]", a)
     assert "john@example.com" not in a
-    monkeypatch.setenv("PII_SCRUB_KEY", "k1")
+    monkeypatch.setenv("PIIGUARD_KEY", "k1")
     assert scrub(TEXT, mode="hash").text == a
 
 
@@ -204,8 +204,8 @@ def test_finding_to_dict_hides_value_by_default() -> None:
 
 
 def test_fake_mode_other_types() -> None:
-    from pii_scrub.fake import fake_value
-    from pii_scrub.validators import gstin_valid, nhs_valid
+    from piiguard.fake import fake_value
+    from piiguard.validators import gstin_valid, nhs_valid
 
     key = b"k"
     assert fake_value("PERSON", "Anand Mishra", key).count(" ") == 1

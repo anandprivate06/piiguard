@@ -14,7 +14,7 @@ numbers in `tests/`) that reproduce the problem.
 **Minimal reproduction**
 
 ```python
-from pii_scrub import scrub
+from piiguard import scrub
 print(scrub("...", packs=[...], mode="mask"))
 ```
 
@@ -26,6 +26,6 @@ print(scrub("...", packs=[...], mode="mask"))
 - [ ] Other
 
 **Environment**
-- pii-scrub version:
+- piiguard version:
 - Python version:
 - OS:

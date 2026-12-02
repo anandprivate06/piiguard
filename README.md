@@ -1,17 +1,17 @@
-# pii-scrub
+# piiguard
 
 **Fast, local PII redaction for text before it goes to an LLM.** Regex + checksum
 validation, country packs (India, US, EU/UK), four replacement modes, and a
 reversible token vault so you can put the originals back into the model's answer.
 
-> Package name `pii-scrub` on PyPI: availability `[to verify before publishing]`.
+> Package name `piiguard` on PyPI: availability `[to verify before publishing]`.
 > Not yet published. Install from source for now.
 
 ## Why
 
 Prompts, support tickets, chat logs and documents often contain emails, phone
 numbers, card numbers, national IDs and API keys. Sending them to a hosted LLM
-can be a privacy, contractual or security problem. `pii-scrub`:
+can be a privacy, contractual or security problem. `piiguard`:
 
 - **runs locally**, has **zero runtime dependencies**, makes **no network calls** and has no telemetry;
 - **validates** what it finds (Luhn, IBAN mod-97, Verhoeff for Aadhaar, GSTIN checksum,
@@ -35,7 +35,7 @@ Python 3.10+.
 ## 60-second quickstart
 
 ```python
-from pii_scrub import scrub, Scrubber, restore
+from piiguard import scrub, Scrubber, restore
 
 r = scrub("Mail priya@example.com, PAN ABCPE1234F, card 4111 1111 1111 1111", packs=["in"])
 print(r.text)
@@ -55,11 +55,11 @@ print(restore(llm_answer, s.vault))
 CLI:
 
 ```bash
-pii-scrub < in.txt > out.txt
-pii-scrub --packs in,us --report in.txt          # counts per type on stderr
-pii-scrub --jsonl --field text --field meta.note < chats.jsonl > clean.jsonl
-pii-scrub --mode tokenize --vault ./session.vault.json < prompt.txt > safe.txt
-pii-scrub --restore --vault ./session.vault.json < llm_answer.txt
+piiguard < in.txt > out.txt
+piiguard --packs in,us --report in.txt          # counts per type on stderr
+piiguard --jsonl --field text --field meta.note < chats.jsonl > clean.jsonl
+piiguard --mode tokenize --vault ./session.vault.json < prompt.txt > safe.txt
+piiguard --restore --vault ./session.vault.json < llm_answer.txt
 ```
 
 ## What it detects
@@ -96,7 +96,7 @@ GSTIN is not also reported as a PAN and a card number is not split into an Aadha
 | Mode | Output | Notes |
 |---|---|---|
 | `mask` (default) | `[EMAIL_1]` | Numbered per type within one call; the same value gets the same number. |
-| `hash` | `[EMAIL:3f2a9b1c0d4e]` | HMAC-SHA256 with your secret key (`key=` or `PII_SCRUB_KEY`) and optional `salt=`. Stable across runs, so you can join records without seeing them. Truncated to 48 bits: an identifier, not a commitment. |
+| `hash` | `[EMAIL:3f2a9b1c0d4e]` | HMAC-SHA256 with your secret key (`key=` or `PIIGUARD_KEY`) and optional `salt=`. Stable across runs, so you can join records without seeing them. Truncated to 48 bits: an identifier, not a commitment. |
 | `fake` | e.g. `user482913@example.com` | Format-preserving and deterministic per key. Emails use `example.com`, IPs use documentation ranges, and checksummed IDs (cards, Aadhaar, IBAN, NHS, GSTIN) are generated with an **invalid** checksum so a fake is never a real number. |
 | `tokenize` | `[EMAIL_1]` | Like mask, but numbering lives in a vault shared across calls; `restore()` puts originals back. |
 
@@ -132,7 +132,7 @@ register_pack(pack), get_pack(name), list_packs()
 ### CLI reference
 
 ```
-pii-scrub [FILE] [-o OUT] [--packs in,us,eu] [--no-core]
+piiguard [FILE] [-o OUT] [--packs in,us,eu] [--no-core]
           [--mode mask|hash|fake|tokenize] [--key-env VAR] [--salt S]
           [--vault PATH] [--restore]
           [--jsonl] [--field PATH ...] [--all-strings]
@@ -143,7 +143,7 @@ pii-scrub [FILE] [-o OUT] [--packs in,us,eu] [--no-core]
 
 - `--report` writes types, counts, offsets and detector names. It **never** writes the original values.
 - `--fail-on-find` exits with status 1 if anything was found (useful as a CI or pre-commit guard).
-- `--key-env` names the environment variable holding the hash/fake key (default `PII_SCRUB_KEY`).
+- `--key-env` names the environment variable holding the hash/fake key (default `PIIGUARD_KEY`).
   Keys are not accepted as CLI arguments, so they do not end up in shell history.
 - `--field` accepts dotted paths (`meta.note`); `--all-strings` scrubs every string in each JSON object.
 - Exit codes: `0` ok, `1` PII found with `--fail-on-find`, `2` usage or input error.
@@ -155,15 +155,15 @@ pii-scrub [FILE] [-o OUT] [--packs in,us,eu] [--no-core]
 ```python
 scrub("Met Anand Mishra today", names=["Anand Mishra"])        # dictionary
 import spacy                                                    # or any NER you like
-from pii_scrub import spacy_callback
+from piiguard import spacy_callback
 nlp = spacy.load("en_core_web_sm")
 scrub("Met Maria Rossi today", ner=spacy_callback(nlp))
 ```
 
-**Your own pack** (registered in code, or exposed as an entry point in the `pii_scrub.packs` group):
+**Your own pack** (registered in code, or exposed as an entry point in the `piiguard.packs` group):
 
 ```python
-from pii_scrub import Pack, RegexDetector, register_pack, scrub
+from piiguard import Pack, RegexDetector, register_pack, scrub
 
 emp = RegexDetector(name="acme.employee_id", entity_type="EMPLOYEE_ID",
                     pattern=r"\bEMP-\d{6}\b", score=0.9)
@@ -173,7 +173,7 @@ scrub("ticket for EMP-123456", packs=["acme"]).text   # 'ticket for [EMPLOYEE_ID
 
 ```toml
 # pyproject.toml of a plugin package
-[project.entry-points."pii_scrub.packs"]
+[project.entry-points."piiguard.packs"]
 acme = "acme_pii:ACME_PACK"
 ```
 

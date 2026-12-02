@@ -16,7 +16,7 @@ All notable changes are documented here. The format follows
 - India pack: Aadhaar (Verhoeff), PAN, GSTIN (checksum), mobile, IFSC, UPI VPA.
 - US pack: SSN with invalid-range rules, phone (NANP), ZIP+4 in address context.
 - EU/UK pack: UK NINO, NHS number (mod-11), EU VAT formats.
-- Pack plugin interface (`register_pack`, `pii_scrub.packs` entry points).
+- Pack plugin interface (`register_pack`, `piiguard.packs` entry points).
 - Optional names: dictionary list and pluggable NER callback (spaCy adapter).
 - Modes: mask, hash (keyed HMAC-SHA256 + salt), fake (format-preserving, invalid checksums),
   tokenize with in-memory or file vault and `restore()`.

@@ -50,7 +50,7 @@ class Finding:
 
 @dataclass(frozen=True)
 class Result:
-    """Output of :func:`pii_scrub.scrub`."""
+    """Output of :func:`piiguard.scrub`."""
 
     text: str
     findings: list[Finding] = field(default_factory=list)

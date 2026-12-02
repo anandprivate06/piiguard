@@ -1,4 +1,4 @@
-"""pii-scrub: fast, local PII redaction for text before it goes to an LLM."""
+"""piiguard: fast, local PII redaction for text before it goes to an LLM."""
 
 from __future__ import annotations
 

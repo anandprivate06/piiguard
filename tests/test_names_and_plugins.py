@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from pii_scrub import (
+from piiguard import (
     NameListDetector,
     NERCallbackDetector,
     Pack,
@@ -19,7 +19,7 @@ from pii_scrub import (
     scrub,
     spacy_callback,
 )
-from pii_scrub.types import Span
+from piiguard.types import Span
 
 
 def test_name_list_detector() -> None:
